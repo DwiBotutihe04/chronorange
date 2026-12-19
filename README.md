@@ -47,7 +47,7 @@ Latest local gate: **49 tests OK**, core line coverage **86.8%**
 ISO range **19.0 µs/op**, named range **21.7 µs/op**, relative end
 **25.4 µs/op**, ambiguous-input rejection **6.8 µs/op**
 (7 runs × 2,000 iterations; ranges in `tools/benchmark.py` output).
-CI runs the suite on Python 3.9–3.13.
+A GitHub Actions matrix for Python 3.9–3.13 is prepared in `.github/workflows/ci.yml`.
 
 ## Grammar
 
