@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronorange"
+version = "1.1.0"
+description = "A date-range parser that refuses to guess"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Dwi Putra Ariyanto Botutihe" }]
+keywords = ["datetime", "parser", "dst", "precision", "validation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.scripts]
+chronorange = "chronorange.__main__:main"
+
+[tool.setuptools]
+packages = ["chronorange"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+strict_optional = true
+warn_return_any = true

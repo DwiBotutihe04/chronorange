@@ -326,5 +326,16 @@ class Cli(unittest.TestCase):
         self.assertGreaterEqual(proc.stdout.count("rejected"), 20)
 
 
+class CoverageEdges(unittest.TestCase):
+    def test_unknown_weekday_name_refused(self):
+        with self.assertRaises(ChronoError) as ctx:
+            parse_range("Funday, 19 Dec 2026")
+        self.assertEqual(ctx.exception.code, "E_FORMAT")
+
+    def test_utc_zone_suffix(self):
+        result = parse_range("2026-12-19T08:00[UTC]..2026-12-19T09:00[GMT]")
+        self.assertEqual(result.duration.total_seconds(), 3600)
+
+
 if __name__ == "__main__":
     unittest.main()

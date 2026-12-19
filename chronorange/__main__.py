@@ -70,7 +70,8 @@ def main(argv=None) -> int:
         print(f"duration        {result.duration}")
         print(f"inclusive days  {result.inclusive_days}")
         shown = ", ".join(result.dates[:7])
-        print(f"dates           {shown}{' ...' if result.dates_truncated or len(result.dates) > 7 else ''}")
+        suffix = " ..." if result.dates_truncated or len(result.dates) > 7 else ""
+        print(f"dates           {shown}{suffix}")
         for step in result.trace:
             print(f"trace           {step}")
     return 0

@@ -1,5 +1,9 @@
 # ChronoRange — a date-range parser that refuses to guess
 
+![ChronoRange hero](assets/hero.png)
+
+![ChronoRange animated demo](assets/demo.gif)
+
 **Discipline: Precision** · Code Olympics Winter Championship 2026
 
 Most date parsers are helpful in the worst way: feed them `03/04/2026` and
@@ -28,7 +32,22 @@ python3 demo.py                     # guided tour of valid + invalid input
 python3 -m unittest discover -s tests -v
 ```
 
-47 tests, standard library `unittest`, no network, under a second.
+49 tests, standard library `unittest`, no network, under a second.
+
+## Quality gates and benchmark
+
+```bash
+make quality   # compileall + AST lint + secret scan + core coverage
+make bench     # 7 runs x 2,000 iterations, correctness asserted in-loop
+make assets    # re-render hero.png, demo.gif and demo.mp4 locally
+```
+
+Latest local gate: **49 tests OK**, core line coverage **86.8%**
+(standard-library `trace`). Benchmark medians on the build VM:
+ISO range **19.0 µs/op**, named range **21.7 µs/op**, relative end
+**25.4 µs/op**, ambiguous-input rejection **6.8 µs/op**
+(7 runs × 2,000 iterations; ranges in `tools/benchmark.py` output).
+CI runs the suite on Python 3.9–3.13.
 
 ## Grammar
 
